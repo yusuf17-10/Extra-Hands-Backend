@@ -511,6 +511,77 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .site-footer div { gap: 12px; }
 }
 
+.landing > section,
+.auth-layout {
+  animation: content-enter 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.landing > section:nth-child(2) { animation-delay: 70ms; }
+.landing > section:nth-child(3) { animation-delay: 130ms; }
+.landing > section:nth-child(4) { animation-delay: 190ms; }
+.hero-copy { animation: content-enter 700ms 40ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.hero-art { animation: content-enter 780ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.art-orbit { animation: gentle-float 6s ease-in-out infinite; }
+.art-sun { animation: sun-breathe 7s ease-in-out infinite; }
+.art-person-one { animation: gentle-float 5s 200ms ease-in-out infinite; }
+.art-person-two { animation: gentle-float 5.7s 850ms ease-in-out infinite; }
+.shift-card { animation: card-float 5.5s 400ms ease-in-out infinite; }
+.art-spark-one { animation: sparkle 3s ease-in-out infinite; }
+.art-spark-two { animation: sparkle 3.7s 500ms ease-in-out infinite; }
+.category-card { animation: content-enter 580ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.category-card:nth-child(2) { animation-delay: 55ms; }
+.category-card:nth-child(3) { animation-delay: 110ms; }
+.category-card:nth-child(4) { animation-delay: 165ms; }
+.promo-card { background-size: 150% 150%; animation: warm-glow 14s ease-in-out infinite alternate; }
+.promo-decoration-one { animation: orbit-drift 12s ease-in-out infinite alternate; }
+.spotlight-card { transition: transform 180ms ease, box-shadow 180ms ease; }
+.spotlight-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(36, 54, 44, 0.09); }
+.auth-story-shape-one { animation: orbit-drift 13s ease-in-out infinite alternate; }
+.auth-story-shape-two { animation: gentle-float 8s ease-in-out infinite; }
+.btn:active, .map-pin:active { transform: scale(0.98); }
+.promo-link span, .spotlight-card a span { display: inline-block; transition: transform 160ms ease; }
+.promo-link:hover span, .spotlight-card a:hover span { transform: translateX(4px); }
+
+@keyframes content-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+@keyframes sun-breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.55; scale: 0.9; }
+  50% { opacity: 1; scale: 1.13; }
+}
+
+@keyframes warm-glow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes orbit-drift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(-12px, -8px, 0) rotate(5deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
