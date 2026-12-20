@@ -9,7 +9,7 @@ export function Layout({ children }) {
   const location = useLocation();
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-role={user?.role || 'guest'}>
       <header className="site-header">
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="EXTRA HANDS home">
@@ -137,7 +137,7 @@ export function Field({ label, children }) {
 export function JobSummary({ job }) {
   const shop = job.shopName || job.owner?.shopName;
   return (
-    <article className="card">
+    <article className="card job-summary">
       <div className="row-between">
         <h1>{job.title}</h1>
         <Status value={job.status} />
