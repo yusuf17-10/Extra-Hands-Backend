@@ -29,10 +29,10 @@ function Home() {
 
 function LandingPage() {
   const categories = [
-    { icon: '🛍️', name: 'Retail shifts', detail: 'A few extra hands on the shop floor', tone: 'mint' },
-    { icon: '🥐', name: 'Bakery shifts', detail: 'Prep, packing, and a busy counter', tone: 'peach' },
-    { icon: '📦', name: 'Stock & pack', detail: 'Get orders ready and shelves set', tone: 'blue' },
-    { icon: '🎪', name: 'One-off help', detail: 'Short shifts for a busy day', tone: 'yellow' },
+    { icon: 'retail', name: 'Retail shifts', detail: 'A few extra hands on the shop floor' },
+    { icon: 'bakery', name: 'Bakery shifts', detail: 'Prep, packing, and a busy counter' },
+    { icon: 'packing', name: 'Stock & pack', detail: 'Get orders ready and shelves set' },
+    { icon: 'help', name: 'One-off help', detail: 'Short shifts for a busy day' },
   ];
 
   return (
@@ -53,19 +53,13 @@ function LandingPage() {
           </div>
 
           <div className="hero-art" aria-hidden="true">
-            <div className="art-sun" />
-            <div className="art-spark art-spark-one">✦</div>
-            <div className="art-spark art-spark-two">✳</div>
             <div className="art-orbit"><span>EH</span></div>
-            <div className="art-person art-person-one"><span /></div>
-            <div className="art-person art-person-two"><span /></div>
             <div className="shift-card">
               <span className="shift-card-kicker"><span /> EXAMPLE SHORT SHIFT</span>
               <strong>Weekend shop helper</strong>
               <span className="shift-card-meta">Flexible hours · Pay shown upfront</span>
-              <div className="shift-card-footer"><span className="mini-avatars">● ● ●</span><span>Good work, nearby</span></div>
+              <div className="shift-card-footer"><span>Good work, nearby</span></div>
             </div>
-            <div className="art-location">⌖ &nbsp; Around your neighbourhood</div>
           </div>
         </section>
 
@@ -80,7 +74,7 @@ function LandingPage() {
           <div className="category-grid">
             {categories.map((category) => (
               <Link className="category-card" to="/register?role=worker" key={category.name}>
-                <span className={`category-icon ${category.tone}`} aria-hidden="true">{category.icon}</span>
+                <span className="category-icon" aria-hidden="true"><CategoryIcon name={category.icon} /></span>
                 <span className="category-name">{category.name}</span>
                 <span className="category-detail">{category.detail}</span>
                 <span className="category-arrow" aria-hidden="true">↗</span>
@@ -102,8 +96,6 @@ function LandingPage() {
           </div>
           <aside className="promo-card">
             <span className="promo-kicker">FOR SHOPS & WORKERS</span>
-            <div className="promo-decoration promo-decoration-one" />
-            <div className="promo-decoration promo-decoration-two" />
             <div className="promo-content">
               <span className="promo-mark">EH</span>
               <h2>When a little help makes a big day.</h2>
@@ -130,6 +122,17 @@ function LandingPage() {
       </div>
     </Layout>
   );
+}
+
+function CategoryIcon({ name }) {
+  const icons = {
+    retail: <><path d="M3 10h18l-2-6H5l-2 6Z" /><path d="M5 10v10h14V10M9 20v-6h6v6" /></>,
+    bakery: <><path d="M4 11a8 8 0 0 1 16 0v9H4v-9Z" /><path d="M8 10V8m4 2V6m4 4V8" /></>,
+    packing: <><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z" /><path d="M3.5 7.7 12 12l8.5-4.3M12 12v9m0-9 3-1.5" /></>,
+    help: <><circle cx="12" cy="12" r="9" /><path d="M12 8v8m-4-4h8" /></>,
+  };
+
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{icons[name]}</svg>;
 }
 
 function RequireAuth({ role, children }) {

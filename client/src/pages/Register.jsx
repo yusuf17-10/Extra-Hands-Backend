@@ -63,9 +63,7 @@ export default function Register() {
             <li><span>✓</span> Share only the details you need</li>
             <li><span>✓</span> Get started in a few minutes</li>
           </ul>
-          <div className="auth-story-note"><span>✳</span><p>A little help can make a busy day feel lighter.</p></div>
-          <div className="auth-story-shape auth-story-shape-one" />
-          <div className="auth-story-shape auth-story-shape-two" />
+          <div className="auth-story-note"><p>A little help can make a busy day feel lighter.</p></div>
         </section>
         <section className="auth-card">
           <div className="auth-heading">
@@ -75,15 +73,13 @@ export default function Register() {
           </div>
           <Banner message={error} />
           <form className="form" onSubmit={onSubmit}>
-            <div className="role-pick" aria-label="Account type">
+            <div className="role-pick" data-role={role} aria-label="Account type">
               <label className={role === 'worker' ? 'picked' : ''}>
                 <input type="radio" name="role" value="worker" checked={role === 'worker'} onChange={() => setRole('worker')} />
-                <span className="role-icon" aria-hidden="true">✦</span>
                 <span><strong>Find work</strong><small>I’m looking for a shift</small></span>
               </label>
               <label className={role === 'owner' ? 'picked' : ''}>
                 <input type="radio" name="role" value="owner" checked={role === 'owner'} onChange={() => setRole('owner')} />
-                <span className="role-icon" aria-hidden="true">⌂</span>
                 <span><strong>Hire help</strong><small>I have a shop or business</small></span>
               </label>
             </div>
