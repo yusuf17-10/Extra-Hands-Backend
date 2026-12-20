@@ -14,6 +14,8 @@
   --worker-orange: #f97316;
   --worker-orange-dark: #c2410c;
   --worker-orange-soft: #fff4e8;
+  --orange-surface: rgba(249, 115, 22, 0.9);
+  --orange-dark-surface: rgba(194, 65, 12, 0.9);
   --coral: #f97316;
   --page: #fff;
   --surface: #fff;
@@ -55,7 +57,7 @@ button { cursor: pointer; }
   backdrop-filter: blur(16px);
 }
 
-.site-shell[data-role="worker"] .site-header { background: #c2410c; border-bottom-color: transparent; box-shadow: 0 4px 16px rgba(28, 37, 35, 0.12); }
+.site-shell[data-role="worker"] .site-header { background: var(--orange-dark-surface); border-bottom-color: transparent; box-shadow: 0 4px 16px rgba(28, 37, 35, 0.12); }
 .site-shell[data-role="owner"] .site-header { background: #0f766e; border-bottom-color: transparent; box-shadow: 0 4px 16px rgba(28, 37, 35, 0.12); }
 .site-shell[data-role="worker"] .brand,
 .site-shell[data-role="owner"] .brand { color: #fff; }
@@ -73,7 +75,7 @@ button { cursor: pointer; }
 .site-shell[data-role="owner"] .main-nav a.active { color: #fff; }
 .site-shell[data-role="worker"] .main-nav a.active::after,
 .site-shell[data-role="owner"] .main-nav a.active::after { background: #fff; }
-.site-shell[data-role="worker"] .brand-mark { background: #f97316; color: #1c2523; }
+.site-shell[data-role="worker"] .brand-mark { background: var(--orange-surface); color: #1c2523; }
 .site-shell[data-role="owner"] .brand-mark { background: #fff; color: #0f766e; }
 .site-shell[data-role="worker"] .user-avatar { background: #fff4e8; color: #c2410c; }
 .site-shell[data-role="owner"] .user-avatar { background: #fff; color: #0f766e; }
@@ -203,8 +205,8 @@ p { margin-bottom: 10px; }
 .btn-ghost { background: white; color: var(--green); border-color: var(--line); }
 .btn-ghost:hover { background: var(--green-soft); color: var(--green-dark); box-shadow: none; }
 .btn-danger { background: var(--danger); }
-.site-shell[data-role="worker"] .btn:not(.btn-ghost):not(.btn-danger) { background: #f97316; color: #1c2523; }
-.site-shell[data-role="worker"] .btn:not(.btn-ghost):not(.btn-danger):hover { background: #c2410c; color: #fff; }
+.site-shell[data-role="worker"] .btn:not(.btn-ghost):not(.btn-danger) { background: var(--orange-surface); color: #1c2523; }
+.site-shell[data-role="worker"] .btn:not(.btn-ghost):not(.btn-danger):hover { background: var(--orange-dark-surface); color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 .btn-row .btn { flex: 1 1 150px; }
 
@@ -346,8 +348,8 @@ textarea { min-height: 100px; resize: vertical; }
 .hero-lede { max-width: 510px; margin: 19px 0 0; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
 .hero-actions .btn { width: auto; min-width: 148px; }
-.hero-primary { background: #f97316; color: #1c2523; }
-.hero-primary:hover { background: #c2410c; color: #fff; }
+.hero-primary { background: var(--orange-surface); color: #1c2523; }
+.hero-primary:hover { background: var(--orange-dark-surface); color: #fff; }
 .hero-secondary { border-color: var(--line); background: white; color: var(--green); }
 .hero-secondary:hover { border-color: #0f766e; background: #fff4e8; color: var(--green-dark); }
 .hero-note { margin: 15px 0 0; color: var(--muted); font-size: 0.78rem; }
@@ -392,7 +394,7 @@ textarea { min-height: 100px; resize: vertical; }
 .promise-list li > span:last-child { display: grid; gap: 2px; }
 .promise-list strong { font-size: 0.88rem; }
 .promise-list small { color: var(--muted); font-size: 0.78rem; }
-.promo-card { position: relative; display: flex; align-items: center; min-height: 310px; overflow: hidden; padding: 34px; border-radius: 23px; background: #f97316; color: #1c2523; box-shadow: 0 15px 32px rgba(28, 37, 35, 0.1); }
+.promo-card { position: relative; display: flex; align-items: center; min-height: 310px; overflow: hidden; padding: 34px; border-radius: 23px; background: var(--orange-surface); color: #1c2523; box-shadow: 0 15px 32px rgba(28, 37, 35, 0.1); }
 .promo-kicker { position: absolute; z-index: 2; top: 22px; left: 27px; color: rgba(28, 37, 35, 0.72); font-size: 0.65rem; font-weight: 850; letter-spacing: 0.13em; }
 .promo-content { position: relative; z-index: 1; max-width: 390px; }
 .promo-mark { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 17px; border: 1px solid rgba(28, 37, 35, 0.2); border-radius: 13px; background: #fff4e8; color: #c2410c; font-size: 0.82rem; font-weight: 850; }
