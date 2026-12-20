@@ -1,0 +1,15 @@
+{
+  "name": "extra-hands",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Short gigs for retail and bakery shops, filled by nearby workers.",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server",
+    "seed": "npm run seed --prefix server",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
