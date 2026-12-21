@@ -51,7 +51,11 @@ export default function NearbyJobs() {
         <article className="card nearby-job-card" key={job._id}>
           <Link className="job-card-main" to={`/worker/jobs/${job._id}`}>
             <h2>{job.title}</h2>
-            <p className="shop">{job.shopName} · {job.shopType}</p>
+            <p className="shop">
+              {job.hirerType === 'business'
+                ? [job.shopName, job.shopType].filter(Boolean).join(' · ') || `Posted by ${job.ownerName || 'a business'}`
+                : `Posted by ${job.ownerName || 'an individual'}`}
+            </p>
             <p className="pay">{formatInr(job.payAmount)}</p>
             <p className="meta">{formatWhen(job.startTime)} · {job.durationHours} h · {job.distanceKm} km</p>
             <p className="meta">{job.address}</p>

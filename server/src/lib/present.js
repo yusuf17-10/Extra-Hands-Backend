@@ -7,9 +7,12 @@ function presentUser(user, { includePhone = false } = {}) {
     createdAt: user.createdAt,
   };
   if (user.role === 'owner') {
-    out.shopName = user.shopName;
-    out.shopType = user.shopType;
-    out.shopAddress = user.shopAddress;
+    out.hirerType = user.hirerType || (user.shopName ? 'business' : 'individual');
+    if (out.hirerType === 'business') {
+      out.shopName = user.shopName;
+      out.shopType = user.shopType;
+      out.shopAddress = user.shopAddress;
+    }
   }
   if (includePhone) out.phone = user.phone;
   return out;

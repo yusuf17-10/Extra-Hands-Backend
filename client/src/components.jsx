@@ -34,7 +34,7 @@ export function Layout({ children }) {
           <div className="header-actions">
             {user ? (
               <>
-                <span className="user-chip"><span className="user-avatar">{user.name?.[0]?.toUpperCase() || 'E'}</span><span><strong>{user.name}</strong><small>{user.shopName || (user.role === 'owner' ? 'Shop owner' : 'Worker')}</small></span></span>
+                <span className="user-chip"><span className="user-avatar">{user.name?.[0]?.toUpperCase() || 'E'}</span><span><strong>{user.name}</strong><small>{user.role === 'owner' ? (user.hirerType === 'business' ? user.shopName || 'Business owner' : 'Individual hirer') : 'Worker'}</small></span></span>
                 <button
                   className="btn btn-ghost btn-small"
                   type="button"
@@ -135,19 +135,19 @@ export function Field({ label, children }) {
 }
 
 export function JobSummary({ job }) {
-  const shop = job.shopName || job.owner?.shopName;
+  const owner = job.owner;
+  const shop = job.shopName || owner?.shopName;
+  const shopType = job.shopType || owner?.shopType;
+  const hirer = owner?.hirerType === 'business'
+    ? [shop, shopType].filter(Boolean).join(' · ')
+    : owner?.name ? `Posted by ${owner.name}` : '';
   return (
     <article className="card job-summary">
       <div className="row-between">
         <h1>{job.title}</h1>
         <Status value={job.status} />
       </div>
-      {shop && (
-        <p className="shop">
-          {shop}
-          {job.shopType || job.owner?.shopType ? ` · ${job.shopType || job.owner.shopType}` : ''}
-        </p>
-      )}
+      {hirer && <p className="shop">{hirer}</p>}
       <p className="pay">{formatInr(job.payAmount)} <span>total, paid offline</span></p>
       <p>{job.description}</p>
       <dl className="facts">

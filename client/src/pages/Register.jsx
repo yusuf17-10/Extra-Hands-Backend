@@ -13,9 +13,9 @@ export default function Register() {
     phone: '',
     password: '',
     shopName: '',
-    shopType: 'retail',
-    shopAddress: '',
+    shopType: '',
   });
+  const [hirerType, setHirerType] = useState('individual');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -37,9 +37,11 @@ export default function Register() {
       role,
     };
     if (role === 'owner') {
-      body.shopName = form.shopName.trim();
-      body.shopType = form.shopType;
-      body.shopAddress = form.shopAddress.trim();
+      body.hirerType = hirerType;
+      if (hirerType === 'business') {
+        body.shopName = form.shopName.trim();
+        if (form.shopType.trim()) body.shopType = form.shopType.trim();
+      }
     }
     try {
       const account = await register(body);
@@ -57,7 +59,7 @@ export default function Register() {
         <section className="auth-story">
           <p className="eyebrow">GOOD PEOPLE, GOOD WORK</p>
           <h2>Start with one good connection.</h2>
-          <p>EXTRA HANDS brings nearby workers and neighbourhood shops together for short, useful shifts.</p>
+          <p>EXTRA HANDS brings nearby workers together with people and businesses that need a hand.</p>
           <ul className="auth-points">
             <li><span>✓</span> Pick the account that suits you</li>
             <li><span>✓</span> Share only the details you need</li>
@@ -80,7 +82,7 @@ export default function Register() {
               </label>
               <label className={role === 'owner' ? 'picked' : ''}>
                 <input type="radio" name="role" value="owner" checked={role === 'owner'} onChange={() => setRole('owner')} />
-                <span><strong>Hire help</strong><small>I have a shop or business</small></span>
+                <span><strong>Hire help</strong><small>For a personal task or a business</small></span>
               </label>
             </div>
             <Field label="Name">
@@ -94,18 +96,22 @@ export default function Register() {
             </Field>
             {role === 'owner' && (
               <div className="shop-fields">
-                <Field label="Shop name">
-                  <input placeholder="Your shop or business" value={form.shopName} onChange={(e) => setField('shopName', e.target.value)} required />
-                </Field>
-                <Field label="Shop type">
-                  <select value={form.shopType} onChange={(e) => setField('shopType', e.target.value)}>
-                    <option value="retail">Retail</option>
-                    <option value="bakery">Bakery</option>
+                <Field label="Who is hiring?">
+                  <select value={hirerType} onChange={(e) => setHirerType(e.target.value)}>
+                    <option value="individual">I’m hiring as an individual</option>
+                    <option value="business">I’m hiring for a shop or business</option>
                   </select>
                 </Field>
-                <Field label="Shop address">
-                  <input placeholder="Street, area, city" value={form.shopAddress} onChange={(e) => setField('shopAddress', e.target.value)} required />
-                </Field>
+                {hirerType === 'business' && (
+                  <>
+                    <Field label="Shop or business name">
+                      <input placeholder="Your shop or business name" value={form.shopName} onChange={(e) => setField('shopName', e.target.value)} required />
+                    </Field>
+                    <Field label="Business type (optional)">
+                      <input placeholder="Any type of business" value={form.shopType} onChange={(e) => setField('shopType', e.target.value)} maxLength={80} />
+                    </Field>
+                  </>
+                )}
               </div>
             )}
             <button className="btn auth-submit" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create account'} <span aria-hidden="true">→</span></button>

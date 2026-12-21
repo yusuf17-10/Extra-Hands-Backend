@@ -38,7 +38,7 @@ export default function Login() {
         <section className="auth-story">
           <p className="eyebrow">A GOOD DAY STARTS SOMEWHERE</p>
           <h2>Make your next few hours count.</h2>
-          <p>Pick up a local shift, or find the helping hand your shop needs today.</p>
+          <p>Pick up a local shift, or find a helping hand for a personal task or business.</p>
           <ul className="auth-points">
             <li><span>✓</span> Nearby shifts that fit your day</li>
             <li><span>✓</span> Clear pay before you apply</li>

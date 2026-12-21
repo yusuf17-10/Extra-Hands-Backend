@@ -29,10 +29,10 @@ function Home() {
 
 function LandingPage() {
   const categories = [
-    { icon: 'retail', name: 'Retail shifts', detail: 'A few extra hands on the shop floor' },
-    { icon: 'bakery', name: 'Bakery shifts', detail: 'Prep, packing, and a busy counter' },
+    { icon: 'retail', name: 'Shop shifts', detail: 'Extra hands for a busy local business' },
+    { icon: 'home', name: 'Home moving', detail: 'Help packing, lifting, and shifting household items' },
     { icon: 'packing', name: 'Stock & pack', detail: 'Get orders ready and shelves set' },
-    { icon: 'help', name: 'One-off help', detail: 'Short shifts for a busy day' },
+    { icon: 'help', name: 'One-off help', detail: 'Extra hands for everyday tasks and events' },
   ];
 
   return (
@@ -43,7 +43,7 @@ function LandingPage() {
             <p className="eyebrow"><span className="eyebrow-dot" /> LOCAL WORK, CLOSE TO HOME</p>
             <h1>Extra hands for the hours that matter.</h1>
             <p className="hero-lede">
-              Find a short shift nearby, or find the right person to help your shop through a busy day.
+              Find a short shift nearby, or find the right person for a personal task or busy workday.
             </p>
             <div className="hero-actions">
               <Link className="btn hero-primary" to="/register?role=worker">Find a shift <span aria-hidden="true">→</span></Link>
@@ -56,7 +56,7 @@ function LandingPage() {
             <div className="art-orbit"><span>EH</span></div>
             <div className="shift-card">
               <span className="shift-card-kicker"><span /> EXAMPLE SHORT SHIFT</span>
-              <strong>Weekend shop helper</strong>
+              <strong>Home moving helper</strong>
               <span className="shift-card-meta">Flexible hours · Pay shown upfront</span>
               <div className="shift-card-footer"><span>Good work, nearby</span></div>
             </div>
@@ -67,9 +67,9 @@ function LandingPage() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">A GOOD PLACE TO START</p>
-              <h2 id="category-heading">What kind of shift are you looking for?</h2>
+              <h2 id="category-heading">What kind of local job are you looking for?</h2>
             </div>
-            <p>Explore the kinds of local work EXTRA HANDS is made for.</p>
+            <p>From home projects to busy shops, find the help you need nearby.</p>
           </div>
           <div className="category-grid">
             {categories.map((category) => (
@@ -95,11 +95,11 @@ function LandingPage() {
             </ul>
           </div>
           <aside className="promo-card">
-            <span className="promo-kicker">FOR SHOPS & WORKERS</span>
+            <span className="promo-kicker">FOR PEOPLE & BUSINESSES</span>
             <div className="promo-content">
               <span className="promo-mark">EH</span>
               <h2>When a little help makes a big day.</h2>
-              <p>Meet the people and neighbourhood shops that make your community go.</p>
+              <p>Meet the people and local businesses that make your community go.</p>
               <Link className="promo-link" to="/register">Get started <span aria-hidden="true">→</span></Link>
             </div>
           </aside>
@@ -115,7 +115,7 @@ function LandingPage() {
           </div>
           <div className="spotlight-grid">
             <article className="spotlight-card spotlight-green"><span className="spotlight-number">01</span><div><h3>For workers</h3><p>Choose a nearby shift that fits your day.</p><Link to="/register?role=worker">Find your next shift <span aria-hidden="true">→</span></Link></div></article>
-            <article className="spotlight-card spotlight-coral"><span className="spotlight-number">02</span><div><h3>For local shops</h3><p>Get help when a busy day needs it.</p><Link to="/register?role=owner">Post a short job <span aria-hidden="true">→</span></Link></div></article>
+            <article className="spotlight-card spotlight-coral"><span className="spotlight-number">02</span><div><h3>For hirers</h3><p>Get help with a home task or a busy workday.</p><Link to="/register?role=owner">Post a short job <span aria-hidden="true">→</span></Link></div></article>
             <article className="spotlight-card spotlight-lilac"><span className="spotlight-number">03</span><div><h3>For the community</h3><p>Keep good work and good people close.</p><Link to="/register">Join EXTRA HANDS <span aria-hidden="true">→</span></Link></div></article>
           </div>
         </section>
@@ -127,7 +127,7 @@ function LandingPage() {
 function CategoryIcon({ name }) {
   const icons = {
     retail: <><path d="M3 10h18l-2-6H5l-2 6Z" /><path d="M5 10v10h14V10M9 20v-6h6v6" /></>,
-    bakery: <><path d="M4 11a8 8 0 0 1 16 0v9H4v-9Z" /><path d="M8 10V8m4 2V6m4 4V8" /></>,
+    home: <><path d="m3 10 9-7 9 7v10H3V10Z" /><path d="M9 20v-6h6v6" /></>,
     packing: <><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z" /><path d="M3.5 7.7 12 12l8.5-4.3M12 12v9m0-9 3-1.5" /></>,
     help: <><circle cx="12" cy="12" r="9" /><path d="M12 8v8m-4-4h8" /></>,
   };

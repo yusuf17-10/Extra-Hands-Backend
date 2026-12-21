@@ -123,6 +123,7 @@ async function nearby(req, res) {
         distanceKm: Math.round((job.distanceMeters / 1000) * 10) / 10,
         location: presentLocation(job),
         ownerName: owner?.name || '',
+        hirerType: owner?.hirerType || (owner?.shopName ? 'business' : 'individual'),
         shopName: owner?.shopName || '',
         shopType: owner?.shopType || '',
       });

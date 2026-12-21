@@ -33,15 +33,15 @@ describe('health and auth', () => {
     const badPhone = await request(app).post('/api/auth/register').send(worker('123', 'A'));
     expect(badPhone.status).toBe(400);
 
-    const noShop = await request(app).post('/api/auth/register').send({
+    const individualHirer = await request(app).post('/api/auth/register').send({
       name: 'Asha',
       phone: '9000000001',
       password: 'password123',
       role: 'owner',
     });
-    expect(noShop.status).toBe(400);
+    expect(individualHirer.status).toBe(201);
+    expect(individualHirer.body.user.hirerType).toBe('individual');
 
-    await register(owner('9000000001', { shopType: 'retail', shopName: 'Asha Provisions' }));
     const duplicate = await request(app).post('/api/auth/register').send(owner('9000000001'));
     expect(duplicate.status).toBe(409);
 

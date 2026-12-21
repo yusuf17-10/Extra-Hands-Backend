@@ -11,15 +11,17 @@ const registerSchema = z
     phone: z.string().trim().regex(/^\d{10}$/, 'Phone must be 10 digits'),
     password: z.string().min(6, 'Password must be at least 6 characters'),
     role: z.enum(['owner', 'worker'], { message: 'Role must be owner or worker' }),
+    hirerType: z.enum(['individual', 'business']).optional(),
     shopName: z.string().trim().min(1).max(80).optional(),
-    shopType: z.enum(['retail', 'bakery']).optional(),
+    shopType: z.string().trim().max(80).optional(),
     shopAddress: z.string().trim().min(1).max(200).optional(),
   })
   .superRefine((data, ctx) => {
     if (data.role !== 'owner') return;
-    if (!data.shopName) ctx.addIssue({ code: 'custom', message: 'Shop name is required' });
-    if (!data.shopType) ctx.addIssue({ code: 'custom', message: 'Shop type is required' });
-    if (!data.shopAddress) ctx.addIssue({ code: 'custom', message: 'Shop address is required' });
+    const hirerType = data.hirerType || (data.shopName ? 'business' : 'individual');
+    if (hirerType === 'business' && !data.shopName) {
+      ctx.addIssue({ code: 'custom', message: 'Shop or business name is required' });
+    }
   });
 
 const loginSchema = z.object({
@@ -38,6 +40,9 @@ function signToken(user) {
 
 async function register(req, res) {
   const data = parseOrThrow(registerSchema, req.body);
+  const hirerType = data.role === 'owner'
+    ? data.hirerType || (data.shopName ? 'business' : 'individual')
+    : undefined;
   const passwordHash = await bcrypt.hash(data.password, 10);
   try {
     const user = await User.create({
@@ -46,7 +51,12 @@ async function register(req, res) {
       passwordHash,
       role: data.role,
       ...(data.role === 'owner'
-        ? { shopName: data.shopName, shopType: data.shopType, shopAddress: data.shopAddress }
+        ? {
+            hirerType,
+            ...(hirerType === 'business'
+              ? { shopName: data.shopName, shopType: data.shopType, shopAddress: data.shopAddress }
+              : {}),
+          }
         : {}),
     });
     res.status(201).json({ token: signToken(user), user: presentUser(user, { includePhone: true }) });

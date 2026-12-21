@@ -1,6 +1,8 @@
 # EXTRA HANDS
 
-A small web app for retail and bakery shops. An owner posts one short gig. Nearby workers apply. The earliest applicant is first in line, and the owner approves that person.
+A small web app for local short jobs. Individuals and businesses can post a gig, and nearby workers can apply. The earliest applicant is first in line, and the hirer approves that person.
+
+Individual hirers can post personal tasks such as home moves. Business type is free text, so hirers are not limited to a fixed shop category.
 
 Payment happens offline. The app only shows the amount.
 
@@ -32,8 +34,8 @@ Password for every seeded account: `password123`
 
 | Phone | Role | Who |
 |---|---|---|
-| 9000000001 | owner | Asha Provisions (retail) |
-| 9000000002 | owner | Bilal Bakes (bakery) |
+| 9000000001 | owner | Asha Provisions (business) |
+| 9000000002 | owner | Bilal Bakes (business) |
 | 9000000011 | worker | Meera Nair |
 | 9000000012 | worker | Ravi Das |
 | 9000000013 | worker | Neha Shah |

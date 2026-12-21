@@ -51,7 +51,7 @@ export default function PostJob() {
   return (
     <Layout>
       <h1>Post a job</h1>
-      <p className="lede">One worker, paid the amount below. Payment stays offline.</p>
+      <p className="lede">Post any short job, from a home move to a busy shop. One worker is paid the amount below; payment stays offline.</p>
       {geo.locating && <Loading />}
       {!geo.locating && geo.error && <ErrorNote message={geo.error} onRetry={geo.retry} />}
       {geo.loc && (
