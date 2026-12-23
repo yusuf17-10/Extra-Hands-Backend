@@ -24,6 +24,7 @@ function presentJob(job, extras = {}) {
     ownerId: job.ownerId,
     title: job.title,
     description: job.description,
+    requirements: job.requirements || '',
     payAmount: job.payAmount,
     startTime: job.startTime,
     durationHours: job.durationHours,

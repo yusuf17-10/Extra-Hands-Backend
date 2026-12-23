@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
-import { Banner, Empty, ErrorNote, Layout, Loading, Status } from '../components';
+import { api, downloadFile } from '../api';
+import { ApplicationDocuments, Banner, Empty, ErrorNote, Layout, Loading, Status } from '../components';
 import { formatInr, formatWhen } from '../format';
 
 export default function MyApplications() {
@@ -48,6 +48,15 @@ export default function MyApplications() {
     }
   }
 
+  async function downloadApplicationDocument(application, document) {
+    setActionError('');
+    try {
+      await downloadFile(`/api/applications/${application._id}/documents/${document._id}`, document.fileName);
+    } catch (err) {
+      setActionError(err.message);
+    }
+  }
+
   return (
     <Layout>
       <h1>My applications</h1>
@@ -80,6 +89,10 @@ export default function MyApplications() {
               {application.job.owner.name} · {application.job.owner.phone}
             </p>
           )}
+          <ApplicationDocuments
+            documents={application.documents}
+            onDownload={(document) => downloadApplicationDocument(application, document)}
+          />
           {application.status === 'pending' && (
             <button className="btn btn-danger" type="button" disabled={busyId === application._id} onClick={() => withdraw(application._id)}>
               Withdraw

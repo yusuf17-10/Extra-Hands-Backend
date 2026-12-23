@@ -4,6 +4,8 @@ A small web app for local short jobs. Individuals and businesses can post a gig,
 
 Individual hirers can post personal tasks such as home moves. Business type is free text, so hirers are not limited to a fixed shop category.
 
+Job posters can list requirements on each job. Workers can optionally upload up to 3 PDF, JPG, or PNG documents (4 MB each); only the applicant and that job's poster can download them during review.
+
 Payment happens offline. The app only shows the amount.
 
 ## Stack
@@ -78,6 +80,7 @@ All routes are under `/api`. Errors are `{ "error": "message" }` with status 400
 | PATCH | `/jobs/:id/complete` | owner |
 | POST | `/jobs/:id/apply` | worker |
 | GET | `/jobs/:id/applications` | owner |
+| GET | `/applications/:id/documents/:documentId` | applicant or job owner |
 | PATCH | `/applications/:id/approve` | owner |
 | PATCH | `/applications/:id/reject` | owner |
 | PATCH | `/applications/:id/withdraw` | worker |

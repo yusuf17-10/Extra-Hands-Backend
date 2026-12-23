@@ -7,6 +7,7 @@ const router = express.Router();
 
 router.use(requireAuth);
 router.get('/mine', requireRole('worker'), asyncHandler(applications.mine));
+router.get('/:id/documents/:documentId', asyncHandler(applications.downloadDocument));
 router.patch('/:id/approve', requireRole('owner'), asyncHandler(applications.approve));
 router.patch('/:id/reject', requireRole('owner'), asyncHandler(applications.reject));
 router.patch('/:id/withdraw', requireRole('worker'), asyncHandler(applications.withdraw));

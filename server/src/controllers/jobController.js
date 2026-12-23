@@ -8,6 +8,7 @@ const { presentJob, presentUser, phonesShared } = require('../lib/present');
 const jobSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(80),
   description: z.string().trim().min(1, 'Description is required').max(2000),
+  requirements: z.string().trim().max(2000).optional().default(''),
   payAmount: z.coerce.number().positive('Pay amount must be greater than 0').finite(),
   startTime: z.string().refine((value) => !Number.isNaN(Date.parse(value)), 'Start time is invalid'),
   durationHours: z.coerce
@@ -80,6 +81,7 @@ async function create(req, res) {
     ownerId: req.user._id,
     title: data.title,
     description: data.description,
+    requirements: data.requirements,
     payAmount: data.payAmount,
     startTime,
     durationHours: data.durationHours,

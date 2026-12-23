@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { api } from '../api';
-import { Banner, Empty, ErrorNote, JobSummary, Layout, Loading, Status } from '../components';
+import { api, downloadFile } from '../api';
+import { ApplicationDocuments, Banner, Empty, ErrorNote, JobSummary, Layout, Loading, Status } from '../components';
 import { formatWhen } from '../format';
 
 export default function OwnerJobDetail() {
@@ -61,6 +61,15 @@ export default function OwnerJobDetail() {
     }
   }
 
+  async function downloadApplicationDocument(application, document) {
+    setActionError('');
+    try {
+      await downloadFile(`/api/applications/${application._id}/documents/${document._id}`, document.fileName);
+    } catch (err) {
+      setActionError(err.message);
+    }
+  }
+
   const firstPending = applications.find((item) => item.status === 'pending');
   const started = job ? new Date(job.startTime) <= new Date() : false;
 
@@ -98,6 +107,7 @@ export default function OwnerJobDetail() {
             )}
           </div>
           <h2>Applicants</h2>
+          <p className="meta">Review uploaded documents against the requirements before you approve or reject an applicant.</p>
           {job.status === 'open' && started && <p className="meta">This job has started, so it can no longer be filled.</p>}
           {applications.length === 0 && <Empty>No one has applied yet.</Empty>}
           <ol className="queue">
@@ -111,6 +121,11 @@ export default function OwnerJobDetail() {
                   </div>
                   <p className="meta">Applied {formatWhen(application.appliedAt)}</p>
                   {application.worker?.phone && <p className="contact">Phone {application.worker.phone}</p>}
+                  <ApplicationDocuments
+                    documents={application.documents}
+                    onDownload={(document) => downloadApplicationDocument(application, document)}
+                    emptyMessage="No documents uploaded."
+                  />
                   {isFirst && <p className="first">First in line</p>}
                   {isFirst && (
                     <div className="btn-row">

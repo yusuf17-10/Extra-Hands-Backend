@@ -10,6 +10,7 @@ export default function PostJob() {
   const [form, setForm] = useState({
     title: '',
     description: '',
+    requirements: '',
     payAmount: '',
     startTime: '',
     durationHours: '4',
@@ -33,6 +34,7 @@ export default function PostJob() {
         body: {
           title: form.title.trim(),
           description: form.description.trim(),
+          requirements: form.requirements.trim(),
           payAmount: Number(form.payAmount),
           startTime: new Date(form.startTime).toISOString(),
           durationHours: Number(form.durationHours),
@@ -63,6 +65,15 @@ export default function PostJob() {
             </Field>
             <Field label="Description">
               <textarea value={form.description} onChange={(e) => setField('description', e.target.value)} required rows={3} />
+            </Field>
+            <Field label="Requirements (optional)">
+              <textarea
+                value={form.requirements}
+                onChange={(e) => setField('requirements', e.target.value)}
+                placeholder="List experience, equipment, or documents the worker needs to bring."
+                maxLength={2000}
+                rows={3}
+              />
             </Field>
             <Field label="Pay (INR, total)">
               <input inputMode="decimal" min="1" step="1" type="number" value={form.payAmount} onChange={(e) => setField('payAmount', e.target.value)} required />

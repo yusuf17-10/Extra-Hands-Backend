@@ -1,6 +1,4 @@
-
-const dns = require("node:dns");
-dns.setServers(["8.8.8.8", "8.8.4.4"]);const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const { HttpError } = require('./httpError');
 const authRoutes = require('./routes/auth');
@@ -10,7 +8,7 @@ const applicationRoutes = require('./routes/applications');
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
-app.use(express.json());
+app.use(express.json({ limit: '20mb' }));
 
 app.get('/api/health', (_req, res) => {
   const mongoose = require('mongoose');
@@ -29,6 +27,9 @@ app.use('/api', (_req, res) => {
 });
 
 app.use((err, _req, res, _next) => {
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request is too large' });
+  }
   if (err instanceof HttpError) {
     return res.status(err.status).json({ error: err.message });
   }

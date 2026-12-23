@@ -101,6 +101,30 @@ export function Status({ value }) {
   return <span className={`pill pill-${value}`}>{value}</span>;
 }
 
+export function ApplicationDocuments({ documents, onDownload, emptyMessage }) {
+  if (!documents?.length) {
+    return emptyMessage ? <p className="meta application-documents-empty">{emptyMessage}</p> : null;
+  }
+
+  return (
+    <section className="application-documents" aria-label="Uploaded documents">
+      <strong>Uploaded documents</strong>
+      <ul>
+        {documents.map((document) => (
+          <li key={document._id}>
+            <button className="document-download" type="button" aria-label={`Download ${document.fileName}`} onClick={() => onDownload(document)}>
+              {document.fileName}
+            </button>
+            <span>{document.sizeBytes < 1024 * 1024
+              ? `${Math.max(1, Math.round(document.sizeBytes / 1024))} KB`
+              : `${(document.sizeBytes / (1024 * 1024)).toFixed(1)} MB`}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function MapPin({ lat, lng, label }) {
   if (typeof lat !== 'number' || !Number.isFinite(lat) || typeof lng !== 'number' || !Number.isFinite(lng)) {
     return null;
@@ -150,6 +174,10 @@ export function JobSummary({ job }) {
       {hirer && <p className="shop">{hirer}</p>}
       <p className="pay">{formatInr(job.payAmount)} <span>total, paid offline</span></p>
       <p>{job.description}</p>
+      <section className="job-requirements" aria-labelledby="requirements-heading">
+        <h2 id="requirements-heading">Requirements</h2>
+        <p>{job.requirements || 'No special requirements listed.'}</p>
+      </section>
       <dl className="facts">
         <div>
           <dt>Starts</dt>

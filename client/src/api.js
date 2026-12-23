@@ -28,3 +28,33 @@ export async function api(path, { method = 'GET', body } = {}) {
   }
   return data;
 }
+
+export async function downloadFile(path, fileName) {
+  const token = localStorage.getItem('token');
+  let response;
+  try {
+    response = await fetch(path, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+  } catch {
+    throw new Error('Could not reach the server');
+  }
+
+  if (response.status === 401) {
+    localStorage.removeItem('token');
+    if (!window.location.pathname.startsWith('/login')) window.location.assign('/login');
+  }
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.error || 'Could not download document');
+  }
+
+  const url = window.URL.createObjectURL(await response.blob());
+  const anchor = window.document.createElement('a');
+  anchor.href = url;
+  anchor.download = fileName || 'document';
+  window.document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+}

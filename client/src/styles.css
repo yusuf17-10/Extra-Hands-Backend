@@ -258,6 +258,23 @@ p { margin-bottom: 10px; }
 .pay { color: var(--green); font-size: 1.12rem; font-weight: 800; }
 .pay span { color: var(--muted); font-size: 0.82rem; font-weight: 500; }
 .meta { margin: 6px 0 0; font-size: 0.87rem; }
+.job-requirements { margin: 16px 0; padding: 14px 16px; border-left: 3px solid var(--green); border-radius: 0 12px 12px 0; background: var(--green-soft); }
+.job-requirements h2 { margin-bottom: 6px; font-size: 0.96rem; }
+.job-requirements p { margin-bottom: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.document-upload { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.document-upload > label { font-size: 0.86rem; font-weight: 750; }
+.document-upload input[type="file"] { min-width: 0; padding: 8px; }
+.document-upload .hint { margin: 0; font-size: 0.76rem; }
+.selected-documents, .application-documents ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.selected-documents li, .application-documents li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.selected-documents li > span { min-width: 0; overflow-wrap: anywhere; font-size: 0.8rem; }
+.selected-documents button { flex-shrink: 0; padding: 5px 8px; border: 0; background: transparent; color: var(--green-dark); font-size: 0.77rem; font-weight: 700; }
+.application-documents { display: grid; gap: 6px; margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.application-documents > strong { font-size: 0.82rem; }
+.application-documents li > span { flex-shrink: 0; color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+.document-download { flex: 1; min-width: 0; min-height: 40px; padding: 4px 0; border: 0; background: transparent; color: var(--green-dark); font: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; text-decoration: underline; overflow-wrap: anywhere; cursor: pointer; }
+.application-documents-empty { margin-top: 10px; }
 
 .form { display: grid; gap: 15px; }
 .field { display: grid; gap: 7px; font-weight: 650; }
