@@ -1,14 +1,42 @@
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express = require('express');
 const cors = require('cors');
 const { HttpError } = require('./httpError');
 const authRoutes = require('./routes/auth');
 const jobRoutes = require('./routes/jobs');
 const applicationRoutes = require('./routes/applications');
+const mongoose = require('mongoose');
+const { connectDb } = require('./db');
 
 const app = express();
+let dbConnectionPromise;
+
+async function ensureDbConnected() {
+  if (mongoose.connection.readyState === 1) return;
+
+  if (!dbConnectionPromise) {
+    dbConnectionPromise = connectDb(process.env.MONGO_URI).catch((error) => {
+      dbConnectionPromise = null;
+      throw error;
+    });
+  }
+
+  await dbConnectionPromise;
+}
 
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json({ limit: '20mb' }));
+
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await ensureDbConnected();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.get('/api/health', (_req, res) => {
   const mongoose = require('mongoose');
