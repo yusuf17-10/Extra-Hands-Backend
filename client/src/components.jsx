@@ -12,9 +12,8 @@ export function Layout({ children }) {
     <div className="site-shell" data-role={user?.role || 'guest'}>
       <header className="site-header">
         <div className="header-inner">
-          <Link to="/" className="brand" aria-label="EXTRA HANDS home">
-            <span className="brand-mark">EH</span>
-            <span className="brand-copy"><strong>EXTRA HANDS</strong><small>Local work, close to home</small></span>
+          <Link to="/" className="brand" aria-label="GigThread home">
+            <img className="brand-logo" src="/favicon.png" alt="" width="1280" height="1280" /><span className="brand-name">GigThread</span>
           </Link>
           {user && (
             <nav className="main-nav" aria-label="Main navigation">
@@ -58,7 +57,9 @@ export function Layout({ children }) {
       <main className={`app${user ? ' app-auth' : ' app-public'}`}>{children}</main>
       {!user && (
         <footer className="site-footer">
-          <Link to="/" className="footer-brand">EXTRA HANDS</Link>
+          <Link to="/" className="footer-brand" aria-label="GigThread home">
+            <img className="footer-logo" src="/favicon.png" alt="" width="1280" height="1280" loading="lazy" /><span className="footer-brand-name">GigThread</span>
+          </Link>
           <span>Good work grows close to home.</span>
           <div><Link to="/login">Log in</Link><Link to="/register">Create an account</Link></div>
         </footer>

@@ -1,8 +1,8 @@
 {
-  "name": "extra-hands",
+  "name": "gigthread",
   "private": true,
   "version": "1.0.0",
-  "description": "Short gigs for retail and bakery shops, filled by nearby workers.",
+  "description": "A local marketplace connecting people who need help with nearby workers.",
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "test": "npm test --prefix server",

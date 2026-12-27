@@ -101,7 +101,7 @@ async function seed() {
     },
   ]);
 
-  console.log('Seeded EXTRA HANDS.');
+  console.log('Seeded GigThread.');
   console.log('Retail owner  9000000001  Asha Provisions');
   console.log('Bakery owner  9000000002  Bilal Bakes');
   console.log('Workers       9000000011, 9000000012, 9000000013');

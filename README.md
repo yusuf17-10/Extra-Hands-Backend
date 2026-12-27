@@ -1,4 +1,4 @@
-# EXTRA HANDS
+# GigThread
 
 A small web app for local short jobs. Individuals and businesses can post a gig, and nearby workers can apply. The earliest applicant is first in line, and the hirer approves that person.
 
